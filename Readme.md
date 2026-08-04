@@ -44,6 +44,33 @@
 - Convexity 계산
 - DV01 및 금리 ±1bp, ±100bp 변화 시 가격 민감도 계산
 
+### Python vs Java 채권 계산기
+
+> **채권 가격·YTM·듀레이션 계산, 예외 처리, JUnit 테스트, Python 결과 비교**
+
+동일한 채권 조건을 Python과 Java로 각각 계산하여 구현 결과가 일치하는지
+자동으로 검증합니다. 자세한 Java 프로젝트 구조와 테스트 방법은
+[Java Bond Pricing README](java-version/README.md)에서 확인할 수 있습니다.
+
+```powershell
+python compare_bond_results.py
+```
+
+비교 조건: 액면가 10,000원, 표면금리 3.5%, 만기 3년, 연 2회 이자 지급,
+YTM 3.8%
+
+| 계산 항목 | Python | Java | 절대 차이 |
+|---|---:|---:|---:|
+| 채권 가격 | 9,915.69424751 | 9,915.69424800 | 0.0000004862 |
+| 역산 YTM (%) | 3.80000000 | 3.80000000 | 0.0000000003 |
+| Macaulay Duration | 2.87328670 | 2.87328670 | 0.0000000010 |
+| Modified Duration | 2.81971217 | 2.81971217 | 0.0000000002 |
+| Convexity | 9.54438131 | 9.54438131 | 0.0000000009 |
+| DV01 | 2.79594037 | 2.79594037 | 0.0000000042 |
+
+**검증 결과: `MATCH`** — 모든 계산값이 허용 오차 `1e-6` 이내에서
+일치합니다.
+
 ### 5. API-ready Structure
 
 - `api_config.example.json` 기반 API 설정 템플릿 제공
@@ -66,12 +93,15 @@
 ├── .gitignore               # 로컬 API 키/환경변수 파일 제외
 ├── api_config.example.json  # API 연결 설정 예시
 ├── bond_pricing.py          # 채권가격, YTM, Duration, Convexity, DV01
+├── compare_bond_results.py  # Python/Java 채권 계산 결과 비교
 ├── data_0020_20260414.csv   # KRX 다운로드 CSV 샘플
 ├── data_scraper.py          # KRX CSV/API 로드/정규화/ATM 선택/국고채 API 로드
 ├── hedging_simulator.py     # 델타 헤징 및 스트레스 테스트
 ├── main.py                  # 옵션산정/채권산정 통합 실행 스크립트
 ├── pricing_engine.py        # BSM, Greeks, IV, FDM 엔진
 ├── requirements.txt         # 실행 의존성
+├── run-tests.ps1            # Python/JUnit 테스트 통합 실행
+├── java-version/            # Java 17 채권 계산기 및 JUnit 테스트
 └── visualizer.py            # IV surface 시각화
 ```
 
