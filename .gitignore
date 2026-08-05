@@ -5,10 +5,16 @@ api_config.json
 # Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Virtual environments
 .venv/
 venv/
+
+# Tool and build outputs
+.matplotlib/
+.vscode/
+target/
 
 # Local outputs and logs
 outputs/
